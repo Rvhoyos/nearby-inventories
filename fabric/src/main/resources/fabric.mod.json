@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "nearby_inventory",
+  "version": "${version}",
+  "name": "Nearby Inventories",
+  "description": "Craft with items from nearby inventories and stash items into them. Server-side, no client install needed. Commands: /stash dumps matching items into nearby storage, /nearby <blocks> sets the reach distance (OP-only).",
+  "authors": [
+    "Monte_Carlo_Simulations"
+  ],
+  "contact": {
+    "homepage": "https://github.com/raul/nearby_inventory",
+    "sources": "https://github.com/raul/nearby_inventory"
+  },
+  "license": "Apache-2.0",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.nearbyinventory.fabric.NearbyInventoryFabric"
+    ],
+    "client": [
+      "com.nearbyinventory.fabric.client.NearbyInventoryFabricClient"
+    ]
+  },
+  "mixins": [
+    "nearby_inventory.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

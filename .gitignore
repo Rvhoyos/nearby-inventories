@@ -1,0 +1,56 @@
+# Gradle
+.gradle/
+build/
+*/build/
+out/
+gradle-app.setting
+!/gradle/wrapper/gradle-wrapper.jar
+
+# IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.eclipse/
+*/.eclipse/
+.settings/
+.classpath
+.project
+bin/
+
+# VS Code
+.vscode/
+
+# Claude Code
+CLAUDE.md
+.claude/
+
+# MacOS
+.DS_Store
+
+# Local environment
+.envrc
+
+# Minecraft Dev
+run/
+*/run/
+runs/
+*/runs/
+logs/
+*/logs/
+crash-reports/
+*/crash-reports/
+debug/
+*/debug/
+test/
+
+# Fabric / Loom
+.fabric/
+.loom-cache/
+.architectury-cache/
+.architectury-transformer/
+
+# NeoForge
+.neoforged.neoforge-coremods-*.jar

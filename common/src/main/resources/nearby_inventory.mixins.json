@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.nearbyinventory.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [],
+  "mixins": [
+    "AbstractHorseAccessor",
+    "CraftingMenuMixin",
+    "InventoryMenuMixin",
+    "ServerPlaceRecipeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

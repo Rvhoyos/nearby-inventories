@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+#issueTrackerURL = ""
+license = "Apache-2.0"
+
+[[mods]]
+modId = "nearby_inventory"
+version = "${version}"
+displayName = "Nearby Inventories"
+authors = "Monte_Carlo_Simulations"
+description = '''
+Craft with items from nearby inventories and stash items into them. Server-side, no client install needed.
+
+Commands: /stash dumps matching items into nearby storage, /nearby <blocks> sets the reach distance (OP-only).
+'''
+logoFile = "logo.png"
+
+[[dependencies.nearby_inventory]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.nearby_inventory]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+
+
+[[mixins]]
+config = "nearby_inventory.mixins.json"
