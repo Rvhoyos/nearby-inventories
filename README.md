@@ -9,7 +9,6 @@
      - (Reach into nearby storage containers)
 - Only works by clicking recipes in the recipe book.
      - Recipes stay red/darkened when their items are only in storage (the vanilla client can't see them), but clicking them still crafts.
-     - Dragging items into the grid by hand only uses your own inventory.
 - Distance to reach into chests can be configured by OP or server owners.
      - In game: `/nearby <blocks>` (OP-only)
      - On disk: `config/nearby_inventory.json`
