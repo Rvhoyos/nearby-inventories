@@ -9,7 +9,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 /**
  * NeoForge platform services, resolving storage through the item handler
@@ -21,13 +22,13 @@ import net.neoforged.neoforge.items.IItemHandler;
 public final class NeoForgePlatform implements Platform {
         @Override
         public Optional<ItemSource> itemSourceAt(ServerLevel level, BlockPos pos) {
-                IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
+                ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, pos, null);
                 return Optional.ofNullable(handler).map(ItemHandlerItemSource::new);
         }
 
         @Override
         public Optional<ItemSource> itemSourceFor(Entity entity) {
-                IItemHandler handler = entity.getCapability(Capabilities.ItemHandler.ENTITY);
+                ResourceHandler<ItemResource> handler = entity.getCapability(Capabilities.Item.ENTITY);
                 return Optional.ofNullable(handler).map(ItemHandlerItemSource::new);
         }
 

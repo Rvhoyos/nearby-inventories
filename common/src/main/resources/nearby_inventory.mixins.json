@@ -5,9 +5,9 @@
   "minVersion": "0.8",
   "client": [],
   "mixins": [
+    "AbstractCraftingMenuMixin",
     "AbstractHorseAccessor",
-    "CraftingMenuMixin",
-    "InventoryMenuMixin",
+    "CraftingMenuAccessor",
     "ServerPlaceRecipeMixin"
   ],
   "injectors": {

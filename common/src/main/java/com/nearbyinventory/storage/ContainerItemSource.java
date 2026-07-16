@@ -1,14 +1,14 @@
 package com.nearbyinventory.storage;
 
 import net.minecraft.world.Container;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * {@link ItemSource} over a vanilla {@link Container}. Used for storage that
  * has no position-based handler: the player's ender chest inventory, chested
- * horses (where {@code firstSlot} skips the saddle slot), and Fabric entity
- * containers.
+ * horses (their cargo container is zero-indexed, saddle and armor are
+ * equipment slots), and Fabric entity containers.
  *
  * @param firstSlot first slot that participates; earlier slots are equipment
  */
@@ -18,7 +18,7 @@ public record ContainerItemSource(Container container, int firstSlot) implements
         }
 
         @Override
-        public void fill(StackedContents contents) {
+        public void fill(StackedItemContents contents) {
                 for (int slot = firstSlot; slot < container.getContainerSize(); slot++) {
                         contents.accountSimpleStack(container.getItem(slot));
                 }

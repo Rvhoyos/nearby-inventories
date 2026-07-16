@@ -9,14 +9,13 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.equine.AbstractChestedHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -45,9 +44,9 @@ import net.minecraft.world.phys.AABB;
  */
 public final class NearbyStorageScanner {
         private static final TagKey<Block> IGNORED_BLOCKS =
-                TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(NearbyInventory.MOD_ID, "ignored"));
+                TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NearbyInventory.MOD_ID, "ignored"));
         private static final TagKey<EntityType<?>> IGNORED_ENTITIES =
-                TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(NearbyInventory.MOD_ID, "ignored_entities"));
+                TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(NearbyInventory.MOD_ID, "ignored_entities"));
 
         private NearbyStorageScanner() {
         }
@@ -115,13 +114,13 @@ public final class NearbyStorageScanner {
         }
 
         private static boolean qualifies(Entity entity) {
-                return !(entity instanceof Player) && entity.isAlive() && !entity.getType().is(IGNORED_ENTITIES);
+                return !(entity instanceof Player) && entity.isAlive() && !entity.is(IGNORED_ENTITIES);
         }
 
         private static Optional<ItemSource> sourceFor(Entity entity) {
                 if (entity instanceof AbstractChestedHorse horse) {
                         return horse.hasChest()
-                                ? Optional.of(new ContainerItemSource(((AbstractHorseAccessor) horse).nearbyInventory$inventory(), AbstractHorse.INV_BASE_COUNT))
+                                ? Optional.of(ContainerItemSource.of(((AbstractHorseAccessor) horse).nearbyInventory$inventory()))
                                 : Optional.empty();
                 }
                 return Services.PLATFORM.itemSourceFor(entity);

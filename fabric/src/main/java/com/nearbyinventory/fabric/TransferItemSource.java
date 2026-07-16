@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public record TransferItemSource(Storage<ItemVariant> storage) implements ItemSource {
         @Override
-        public void fill(StackedContents contents) {
+        public void fill(StackedItemContents contents) {
                 for (StorageView<ItemVariant> view : storage) {
                         if (view.isResourceBlank()) {
                                 continue;

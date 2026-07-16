@@ -1,7 +1,7 @@
 package com.nearbyinventory.storage;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -13,9 +13,9 @@ public interface ItemSource {
         /**
          * Accounts this source's contents into the given recipe availability
          * bag, with the same per-stack semantics vanilla uses for the player
-         * inventory ({@code StackedContents.accountSimpleStack}).
+         * inventory ({@code StackedItemContents.accountSimpleStack}).
          */
-        void fill(StackedContents contents);
+        void fill(StackedItemContents contents);
 
         /**
          * Extracts up to {@code maxAmount} items matching {@code like} from
@@ -40,7 +40,8 @@ public interface ItemSource {
 
         /**
          * Whether a stack qualifies for automatic crafting, mirroring the
-         * filter vanilla applies to the player inventory: not damaged, not
+         * filter vanilla applies to the player inventory
+         * ({@code Inventory.isUsableForCrafting}): not damaged, not
          * enchanted, not renamed.
          */
         static boolean isSimple(ItemStack stack) {
@@ -49,8 +50,8 @@ public interface ItemSource {
 
         /**
          * Whether a stored stack may be extracted for the wanted stack,
-         * mirroring {@code Inventory.findSlotMatchingUnusedItem}: same item
-         * and components, and {@link #isSimple}.
+         * mirroring {@code Inventory.findSlotMatchingCraftingIngredient}:
+         * same item and components, and {@link #isSimple}.
          */
         static boolean matchesForCrafting(ItemStack candidate, ItemStack like) {
                 return !candidate.isEmpty() && ItemStack.isSameItemSameComponents(candidate, like) && isSimple(candidate);

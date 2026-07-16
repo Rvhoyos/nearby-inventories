@@ -14,14 +14,13 @@ import net.minecraft.network.chat.Component;
 public final class RadiusCommand {
         private static final String NAME = "nearby";
         private static final String ARG_BLOCKS = "blocks";
-        private static final int OP_PERMISSION_LEVEL = 2;
 
         private RadiusCommand() {
         }
 
         public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
                 dispatcher.register(Commands.literal(NAME)
-                        .requires(source -> source.hasPermission(OP_PERMISSION_LEVEL))
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument(ARG_BLOCKS, IntegerArgumentType.integer(NearbyInventoryConfig.MIN_RADIUS, NearbyInventoryConfig.MAX_RADIUS))
                                 .executes(context -> setRadius(context.getSource(), IntegerArgumentType.getInteger(context, ARG_BLOCKS)))));
         }

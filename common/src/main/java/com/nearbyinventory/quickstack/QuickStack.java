@@ -21,11 +21,11 @@ public final class QuickStack {
          * Returns the number of items moved into nearby storage.
          */
         public static int dumpInventory(ServerPlayer player) {
-                List<ItemSource> sources = NearbyStorageScanner.scan(player.serverLevel(), player.blockPosition(), player);
+                List<ItemSource> sources = NearbyStorageScanner.scan(player.level(), player.blockPosition(), player);
                 Inventory inventory = player.getInventory();
                 int dumped = 0;
-                for (int slot = 0; slot < inventory.items.size(); slot++) {
-                        if (Inventory.isHotbarSlot(slot) || inventory.items.get(slot).isEmpty()) {
+                for (int slot = 0; slot < inventory.getNonEquipmentItems().size(); slot++) {
+                        if (Inventory.isHotbarSlot(slot) || inventory.getNonEquipmentItems().get(slot).isEmpty()) {
                                 continue;
                         }
                         dumped += dumpSlot(inventory, slot, sources);
@@ -34,7 +34,7 @@ public final class QuickStack {
         }
 
         private static int dumpSlot(Inventory inventory, int slot, List<ItemSource> sources) {
-                ItemStack stack = inventory.items.get(slot);
+                ItemStack stack = inventory.getNonEquipmentItems().get(slot);
                 int before = stack.getCount();
                 ItemStack remainder = insertWhereContained(sources, stack.copy());
                 inventory.setItem(slot, remainder);

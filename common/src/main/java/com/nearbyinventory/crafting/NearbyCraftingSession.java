@@ -6,15 +6,14 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Per-menu crafting state, attached to the crafting menus via
- * {@link NearbySessionHolder}. Sources are rescanned on every availability
- * fill (each recipe book click starts with one) and reused by the extraction
- * that follows within the same click, so a click always works against fresh
- * storage.
+ * Per-menu crafting state, held by the crafting menu mixin. Sources are
+ * rescanned on every availability fill (each recipe book click starts with
+ * one) and reused by the extraction that follows within the same click, so a
+ * click always works against fresh storage.
  */
 public final class NearbyCraftingSession {
         private List<ItemSource> sources = List.of();
@@ -23,7 +22,7 @@ public final class NearbyCraftingSession {
                 this.sources = NearbyStorageScanner.scan(level, anchor, player);
         }
 
-        public void fill(StackedContents contents) {
+        public void fill(StackedItemContents contents) {
                 for (ItemSource source : sources) {
                         source.fill(contents);
                 }
