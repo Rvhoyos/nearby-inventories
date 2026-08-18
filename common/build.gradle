@@ -7,6 +7,6 @@ neoForge {
 }
 
 dependencies {
-    compileOnly "org.spongepowered:mixin:0.8.5"
+    compileOnly "org.spongepowered:mixin:0.8.7"
     compileOnly "com.google.code.findbugs:jsr305:3.0.2"
 }
