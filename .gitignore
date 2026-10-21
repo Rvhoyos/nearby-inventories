@@ -23,15 +23,8 @@ bin/
 # VS Code
 .vscode/
 
-# Claude Code
-CLAUDE.md
-.claude/
-
 # MacOS
 .DS_Store
-
-# Local environment
-.envrc
 
 # Minecraft Dev
 run/
